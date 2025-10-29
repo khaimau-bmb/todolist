@@ -5,34 +5,37 @@
       <span class="badge">localStorage • CRUD</span>
     </div>
 
-    <div class="row" style="margin-top:16px;">
+    <div class="row" style="margin-top: 16px">
       <input
         class="input"
-        placeholder="Thêm việc cần làm..."
+        placeholder="Add a task..."
         [ngModel]="newTitle()"
         (ngModelChange)="newTitle.set($event)"
-        (keyup.enter)="add()" />
-      <button class="primary" (click)="add()">Thêm</button>
+        (keyup.enter)="add()"
+      />
+      <button class="primary" (click)="add()">Add</button>
     </div>
 
-    <div class="row" style="margin-top:8px;">
+    <div class="row" style="margin-top: 8px">
       <select
         class="filter"
         [ngModel]="filter()"
-        (ngModelChange)="filter.set($event)">
-        <option value="all">Tất cả</option>
-        <option value="active">Đang làm</option>
-        <option value="completed">Đã xong</option>
+        (ngModelChange)="filter.set($event)"
+      >
+        <option value="all">All</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
       </select>
 
       <input
         class="input"
-        placeholder="Tìm kiếm..."
+        placeholder="Search…"
         [ngModel]="query()"
-        (ngModelChange)="query.set($event)" />
+        (ngModelChange)="query.set($event)"
+      />
 
       <button class="ghost" (click)="clearCompleted()">
-        Xoá mục đã xong ({{ completed() }})
+        Clear completed ({{ completed() }})
       </button>
     </div>
 
@@ -42,28 +45,29 @@
       <div
         class="item"
         *ngFor="let t of filtered(); trackBy: trackById"
-        [class.done]="t.done">
-
+        [class.done]="t.done"
+      >
         <input
           type="checkbox"
           class="checkbox"
           [checked]="t.done"
-          (change)="toggle(t)" />
+          (change)="toggle(t)"
+        />
 
         <ng-container *ngIf="startEdit() !== t.id; else editTpl">
-          <div style="display:flex; flex-direction:column; gap:4px; flex:1;">
+          <div style="display: flex; flex-direction: column; gap: 4px; flex: 1">
             <div class="title">{{ t.title }}</div>
             <div class="meta">
-              <span class="tag">#{{ t.id.slice(0,6) }}</span>
-              <span>• Tạo: {{ t.createdAt | date:'short' }}</span>
+              <span class="tag">#{{ t.id.slice(0, 6) }}</span>
+              <span>• Created: {{ t.createdAt | date : "short" }}</span>
               <span *ngIf="t.updatedAt !== t.createdAt">
-                • Cập nhật: {{ t.updatedAt | date:'short' }}
+                • Updated: {{ t.updatedAt | date : "short" }}
               </span>
             </div>
           </div>
           <div class="actions">
-            <button class="ghost" (click)="beginEdit(t)">Sửa</button>
-            <button class="ghost" (click)="remove(t)">Xoá</button>
+            <button class="ghost" (click)="beginEdit(t)">Edit</button>
+            <button class="ghost" (click)="remove(t)">Delete</button>
           </div>
         </ng-container>
 
@@ -72,10 +76,11 @@
             class="edit-input"
             [ngModel]="editText()"
             (ngModelChange)="editText.set($event)"
-            (keyup.enter)="confirmEdit(t)" />
+            (keyup.enter)="confirmEdit(t)"
+          />
           <div class="actions">
-            <button class="primary" (click)="confirmEdit(t)">Lưu</button>
-            <button class="ghost" (click)="cancelEdit()">Huỷ</button>
+            <button class="primary" (click)="confirmEdit(t)">Save</button>
+            <button class="ghost" (click)="cancelEdit()">Cancel</button>
           </div>
         </ng-template>
       </div>
@@ -83,7 +88,8 @@
 
     <footer>
       <div>
-        <strong>{{ remaining() }}</strong> việc chưa xong • {{ todos().length }} tổng số
+        <strong>{{ remaining() }}</strong> remaining •
+        {{ todos().length }} total
       </div>
     </footer>
   </div>
